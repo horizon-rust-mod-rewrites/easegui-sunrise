@@ -1,0 +1,16 @@
+id = "easegui"
+name = "EaseGUI"
+version = "0.1.0"
+description = "Smoothly animates all GUI screens! Configure in Options > Mods."
+authors = ["capy-yy"]
+license = "LGPL-3.0-or-later"
+credits = "Port of EaseGUI by Weyne1 (LGPL-3.0-or-later, https://modrinth.com/mod/easegui), started with Hopper. Not affiliated with EaseGUI."
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+# The Sunrise build this project targets: Dec 2 (814d486). Pin the build you test on.
+[native]
+game = "26.3"
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
