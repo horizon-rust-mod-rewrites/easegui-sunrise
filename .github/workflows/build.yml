@@ -26,14 +26,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RELEASE=nightly
           BASE=https://github.com/sunrise-org/sunrise/releases/download
           KEY=r53xb3cuafGxZSicLz06KC+xXp9NJdPH8snNmXo5pAc=
           OPENSSL=openssl
           TOOL=tool-x86_64-unknown-linux-gnu.tar.xz
 
-          COMMIT=$(curl -fsSL "$BASE/nightly/sdk.json" | sed -n 's/.*"commit": *"\([0-9a-f]\{40\}\)".*/\1/p' | head -n 1)
-          [ -n "$COMMIT" ] || { echo "could not read the Nightly's build" >&2; exit 1; }
+          COMMIT=$(sed -n 's/^sunrise *= *"\([0-9a-f]\{40\}\)".*/\1/p' sunrise-mod.toml | head -n 1)
+          [ -n "$COMMIT" ] || { echo "could not read pinned [native].sunrise build from sunrise-mod.toml" >&2; exit 1; }
           RELEASE="sdk-$COMMIT"
 
           TMPDIR=$(mktemp -d)
